@@ -3,41 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NightWatch | Harbour to Sunset GP</title>
+    <title>NightWatch | Northside Setup Studio</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="ambient ambient-left"></div>
     <div class="ambient ambient-right"></div>
+
     <div class="app-shell">
       <header class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">NightWatch • After-hours voicemail operations</p>
-          <h1>Morning Workboard</h1>
+          <p class="eyebrow">NightWatch • Self-serve call configuration</p>
+          <h1>Northside Setup Studio</h1>
           <p class="hero-text">
-            Overnight voicemail is converted into structured work so clinic staff
-            can start with the queue, not the recordings.
+            Northside teaches NightWatch how to answer, escalate, hand off, and
+            stay within safe boundaries without a weeks-long onboarding loop,
+            then sees the exact morning voicemail queue staff would inherit.
           </p>
-          <div class="hero-actions">
-            <button id="processBatchBtn" class="button button-primary" type="button">
-              Re-run overnight triage
+
+          <div id="templateBar" class="template-bar" aria-label="Starter templates">
+            <button class="button button-primary" type="button" data-template="balanced">
+              Balanced GP template
             </button>
-            <button id="assignUrgentBtn" class="button button-secondary" type="button">
-              Assign urgent queue
+            <button class="button button-secondary" type="button" data-template="guardrails">
+              Guardrail-heavy
+            </button>
+            <button class="button button-secondary" type="button" data-template="staff-light">
+              Staff-light
             </button>
             <a class="button button-ghost" href="walkthrough.md">Walkthrough transcript</a>
           </div>
         </div>
+
         <div class="walkthrough-card">
           <p class="walkthrough-label">Deliverable 2</p>
           <h2>Voiceover walkthrough</h2>
           <p>
-            A short narration explaining how raw voicemails become actionable
-            morning work.
+            A short narration showing how a practice manager configures
+            NightWatch, what stays standardized, and how the setup changes live
+            call behavior and the morning queue.
           </p>
           <audio controls preload="metadata">
-            <source src="assets/harbour-walkthrough.m4a" type="audio/mp4" />
-            <source src="assets/harbour-walkthrough.aiff" type="audio/aiff" />
+            <source
+              src="assets/nightwatch-onboarding-walkthrough.m4a"
+              type="audio/mp4"
+            />
+            <source
+              src="assets/nightwatch-onboarding-walkthrough.aiff"
+              type="audio/aiff"
+            />
             Your browser does not support audio playback.
           </audio>
         </div>
@@ -49,83 +63,186 @@
           <div id="workflowStrip" class="workflow-strip" aria-live="polite"></div>
         </section>
 
-        <section class="controls-panel">
-          <div class="panel-header">
-            <div>
-              <p class="panel-kicker">Inbox</p>
-              <h2>Structured voicemail queue</h2>
+        <section class="studio-grid">
+          <section class="config-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">Clinic input</p>
+                <h2>Structured onboarding flow</h2>
+              </div>
+              <p id="planSummary" class="panel-meta"></p>
             </div>
-            <p id="queueSummary" class="panel-meta"></p>
+            <div id="configStudio" class="config-stack" aria-live="polite"></div>
+          </section>
+
+          <aside class="preview-panel">
+            <div id="policyPreview"></div>
+          </aside>
+        </section>
+
+        <section class="simulator-panel">
+          <div class="panel-header panel-header-tight">
+            <div>
+              <p class="panel-kicker">Behavior preview</p>
+              <h2>Scenario simulator</h2>
+            </div>
+            <div id="scenarioFilters" class="filter-pills" aria-label="Scenario filters">
+              <button class="filter-pill active" type="button" data-filter="all">All calls</button>
+              <button class="filter-pill" type="button" data-filter="business">
+                Business hours
+              </button>
+              <button class="filter-pill" type="button" data-filter="after-hours">
+                After hours
+              </button>
+              <button class="filter-pill" type="button" data-filter="handoff">
+                Needs handoff
+              </button>
+            </div>
           </div>
 
-          <div class="filters">
-            <label class="field search-field">
-              <span>Search</span>
-              <input
-                id="searchInput"
-                type="search"
-                placeholder="Patient, issue, symptom, location"
-              />
-            </label>
-
-            <label class="field">
-              <span>View</span>
-              <select id="focusFilter">
-                <option value="all">All work</option>
-                <option value="urgent">Urgent now</option>
-                <option value="review">Needs review</option>
-                <option value="today">Due this morning</option>
-                <option value="routine">Routine admin</option>
-              </select>
-            </label>
-
-            <label class="field">
-              <span>Site</span>
-              <select id="siteFilter">
-                <option value="all">All clinics</option>
-              </select>
-            </label>
-
-            <label class="field">
-              <span>Status</span>
-              <select id="statusFilter">
-                <option value="all">All statuses</option>
-                <option value="New">New</option>
-                <option value="Triage in progress">Triage in progress</option>
-                <option value="Awaiting callback">Awaiting callback</option>
-                <option value="Awaiting clinician">Awaiting clinician</option>
-                <option value="Resolved">Resolved</option>
-              </select>
-            </label>
-
-            <label class="field">
-              <span>Sort</span>
-              <select id="sortBy">
-                <option value="priority">Priority first</option>
-                <option value="due">Next due</option>
-                <option value="oldest">Oldest first</option>
-                <option value="newest">Newest first</option>
-              </select>
-            </label>
+          <div class="simulator-grid">
+            <section class="scenario-list-panel">
+              <div id="scenarioList" class="scenario-list" aria-live="polite"></div>
+            </section>
+            <section class="scenario-detail-panel">
+              <div id="scenarioDetail"></div>
+            </section>
           </div>
         </section>
 
-        <section class="board-grid">
-          <section class="queue-panel">
-            <div id="voicemailList" class="queue-list" aria-live="polite"></div>
+        <section class="handoff-panel">
+          <div class="handoff-grid">
+            <section class="queue-panel">
+              <div class="panel-header panel-header-tight">
+                <div>
+                  <p class="panel-kicker">Downstream effect</p>
+                  <h2>Generated staff workboard</h2>
+                </div>
+              </div>
+              <div id="handoffQueue" class="queue-list" aria-live="polite"></div>
+            </section>
+
+            <aside class="abstraction-panel">
+              <div id="abstractionPanel"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="voicemail-section">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Morning operations</p>
+              <h2>Structured voicemail inbox</h2>
+            </div>
+            <p class="panel-meta">
+              Re-run triage after changing the policy above to see how the same
+              overnight batch is re-routed.
+            </p>
+          </div>
+
+          <div class="vm-intro callout">
+            <strong>Why it is still here</strong>
+            <span class="muted">
+              Northside still needs the downstream workboard. Setup only helps
+              if NightWatch hands staff a calm, actionable morning queue.
+            </span>
+          </div>
+
+          <div id="voicemailMetrics" class="metric-grid" aria-live="polite"></div>
+          <div id="voicemailWorkflowStrip" class="workflow-strip" aria-live="polite"></div>
+
+          <section class="vm-controls-panel">
+            <div class="panel-header panel-header-tight">
+              <div>
+                <p class="panel-kicker">Inbox</p>
+                <h3>Overnight queue generated from current NightWatch policy</h3>
+              </div>
+              <p id="voicemailQueueSummary" class="panel-meta"></p>
+            </div>
+
+            <div class="template-summary">
+              <span class="template-pill active">Morning voicemail workboard</span>
+              <span id="voicemailPolicyBadge" class="template-pill"></span>
+            </div>
+
+            <div class="vm-action-row">
+              <button id="vmProcessBatchBtn" class="button button-primary" type="button">
+                Re-run overnight triage
+              </button>
+              <button id="vmAssignUrgentBtn" class="button button-secondary" type="button">
+                Assign urgent callbacks
+              </button>
+            </div>
+
+            <div class="vm-filters">
+              <label class="field vm-search-field">
+                <span>Search</span>
+                <input
+                  id="vmSearchInput"
+                  type="search"
+                  placeholder="Patient, symptom, task, source"
+                />
+              </label>
+
+              <label class="field">
+                <span>View</span>
+                <select id="vmFocusFilter">
+                  <option value="all">All work</option>
+                  <option value="urgent">Urgent now</option>
+                  <option value="review">Needs review</option>
+                  <option value="today">Due this morning</option>
+                  <option value="routine">Routine admin</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Source</span>
+                <select id="vmSourceFilter">
+                  <option value="all">All channels</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Status</span>
+                <select id="vmStatusFilter">
+                  <option value="all">All statuses</option>
+                  <option value="New">New</option>
+                  <option value="Triage in progress">Triage in progress</option>
+                  <option value="Awaiting callback">Awaiting callback</option>
+                  <option value="Awaiting clinician">Awaiting clinician</option>
+                  <option value="Resolved">Resolved</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Sort</span>
+                <select id="vmSortBy">
+                  <option value="priority">Priority first</option>
+                  <option value="due">Next due</option>
+                  <option value="oldest">Oldest first</option>
+                  <option value="newest">Newest first</option>
+                </select>
+              </label>
+            </div>
           </section>
 
-          <aside class="detail-panel">
-            <div id="detailView"></div>
-          </aside>
+          <section class="vm-board-grid">
+            <section class="vm-queue-panel">
+              <div id="voicemailList" class="vm-queue-list" aria-live="polite"></div>
+            </section>
+
+            <aside class="vm-detail-panel">
+              <div id="voicemailDetailView"></div>
+            </aside>
+          </section>
         </section>
       </main>
     </div>
 
     <template id="emptyStateTemplate">
       <div class="empty-state">
-        <h3>No items match these filters</h3>
-        <p>Try widening the view or clearing the search to bring work back in.</p>
+        <h3>No items match this view</h3>
+        <p>Change the filter or edit the policy to see different behavior paths.</p>
       </div>
     </template>
 
