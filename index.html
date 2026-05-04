@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NightWatch | Harbour to Sunset GP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">NightWatch • After-hours voicemail operations</p>
+          <h1>Morning Workboard</h1>
+          <p class="hero-text">
+            Overnight voicemail is converted into structured work so clinic staff
+            can start with the queue, not the recordings.
+          </p>
+          <div class="hero-actions">
+            <button id="processBatchBtn" class="button button-primary" type="button">
+              Re-run overnight triage
+            </button>
+            <button id="assignUrgentBtn" class="button button-secondary" type="button">
+              Assign urgent queue
+            </button>
+            <a class="button button-ghost" href="walkthrough.md">Walkthrough transcript</a>
+          </div>
+        </div>
+        <div class="walkthrough-card">
+          <p class="walkthrough-label">Deliverable 2</p>
+          <h2>Voiceover walkthrough</h2>
+          <p>
+            A short narration explaining how raw voicemails become actionable
+            morning work.
+          </p>
+          <audio controls preload="metadata">
+            <source src="assets/harbour-walkthrough.m4a" type="audio/mp4" />
+            <source src="assets/harbour-walkthrough.aiff" type="audio/aiff" />
+            Your browser does not support audio playback.
+          </audio>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="topline-panel">
+          <div id="metrics" class="metric-grid" aria-live="polite"></div>
+          <div id="workflowStrip" class="workflow-strip" aria-live="polite"></div>
+        </section>
+
+        <section class="controls-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Inbox</p>
+              <h2>Structured voicemail queue</h2>
+            </div>
+            <p id="queueSummary" class="panel-meta"></p>
+          </div>
+
+          <div class="filters">
+            <label class="field search-field">
+              <span>Search</span>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="Patient, issue, symptom, location"
+              />
+            </label>
+
+            <label class="field">
+              <span>View</span>
+              <select id="focusFilter">
+                <option value="all">All work</option>
+                <option value="urgent">Urgent now</option>
+                <option value="review">Needs review</option>
+                <option value="today">Due this morning</option>
+                <option value="routine">Routine admin</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Site</span>
+              <select id="siteFilter">
+                <option value="all">All clinics</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Status</span>
+              <select id="statusFilter">
+                <option value="all">All statuses</option>
+                <option value="New">New</option>
+                <option value="Triage in progress">Triage in progress</option>
+                <option value="Awaiting callback">Awaiting callback</option>
+                <option value="Awaiting clinician">Awaiting clinician</option>
+                <option value="Resolved">Resolved</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Sort</span>
+              <select id="sortBy">
+                <option value="priority">Priority first</option>
+                <option value="due">Next due</option>
+                <option value="oldest">Oldest first</option>
+                <option value="newest">Newest first</option>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="board-grid">
+          <section class="queue-panel">
+            <div id="voicemailList" class="queue-list" aria-live="polite"></div>
+          </section>
+
+          <aside class="detail-panel">
+            <div id="detailView"></div>
+          </aside>
+        </section>
+      </main>
+    </div>
+
+    <template id="emptyStateTemplate">
+      <div class="empty-state">
+        <h3>No items match these filters</h3>
+        <p>Try widening the view or clearing the search to bring work back in.</p>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
